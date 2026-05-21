@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Runtime data
+envs/
+logs/
+nohup.out
+
+# Generated nginx env configs
+nginx/conf.d/*.conf
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log

@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  nginx:
+    build: ./nginx
+    container_name: sandbox-nginx
+    restart: unless-stopped
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d
+
+    networks:
+      - sandbox-core
+
+  api:
+    build: ./platform
+    container_name: sandbox-api
+    restart: unless-stopped
+
+    user: root
+
+    ports:
+      - "5001:5001"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./envs:/envs
+      - ./logs:/logs
+      - ./nginx/conf.d:/nginx-conf
+      - ./platform:/platform
+
+    working_dir: /platform
+
+    networks:
+      - sandbox-core
+
+networks:
+  sandbox-core:
+    driver: bridge
